@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Textile Company Design System - Warm, Professional, Elegant */
+
+@layer base {
+  :root {
+    /* Core colors - Warm earthy palette */
+    --background: 40 33% 98%;
+    --foreground: 25 25% 15%;
+
+    --card: 40 30% 97%;
+    --card-foreground: 25 25% 15%;
+
+    --popover: 40 30% 97%;
+    --popover-foreground: 25 25% 15%;
+
+    /* Primary - Deep Warm Brown */
+    --primary: 25 35% 25%;
+    --primary-foreground: 40 30% 97%;
+
+    /* Secondary - Cream/Beige */
+    --secondary: 35 30% 90%;
+    --secondary-foreground: 25 25% 15%;
+
+    /* Muted - Soft Tan */
+    --muted: 35 20% 92%;
+    --muted-foreground: 25 15% 45%;
+
+    /* Accent - Warm Gold */
+    --accent: 38 70% 50%;
+    --accent-foreground: 25 25% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 40 30% 97%;
+
+    --border: 35 20% 85%;
+    --input: 35 20% 85%;
+    --ring: 38 70% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom colors for textile theme */
+    --textile-cream: 40 40% 95%;
+    --textile-brown: 25 35% 25%;
+    --textile-tan: 35 25% 75%;
+    --textile-gold: 38 70% 50%;
+    --textile-terracotta: 15 55% 55%;
+    --textile-olive: 80 20% 40%;
+    --textile-navy: 220 35% 20%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(25 35% 25%) 0%, hsl(35 30% 35%) 50%, hsl(38 70% 50%) 100%);
+    --gradient-warm: linear-gradient(180deg, hsl(40 33% 98%) 0%, hsl(35 30% 90%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(38 70% 50%) 0%, hsl(30 60% 55%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(25 25% 15% / 0.1);
+    --shadow-medium: 0 8px 30px -8px hsl(25 25% 15% / 0.15);
+    --shadow-elegant: 0 20px 60px -15px hsl(25 25% 15% / 0.2);
+
+    /* Sidebar */
+    --sidebar-background: 40 30% 97%;
+    --sidebar-foreground: 25 25% 15%;
+    --sidebar-primary: 25 35% 25%;
+    --sidebar-primary-foreground: 40 30% 97%;
+    --sidebar-accent: 35 30% 90%;
+    --sidebar-accent-foreground: 25 25% 15%;
+    --sidebar-border: 35 20% 85%;
+    --sidebar-ring: 38 70% 50%;
+  }
+
+  .dark {
+    --background: 25 25% 8%;
+    --foreground: 40 30% 95%;
+
+    --card: 25 25% 12%;
+    --card-foreground: 40 30% 95%;
+
+    --popover: 25 25% 12%;
+    --popover-foreground: 40 30% 95%;
+
+    --primary: 38 70% 55%;
+    --primary-foreground: 25 25% 10%;
+
+    --secondary: 25 20% 20%;
+    --secondary-foreground: 40 30% 95%;
+
+    --muted: 25 20% 18%;
+    --muted-foreground: 35 15% 60%;
+
+    --accent: 38 70% 50%;
+    --accent-foreground: 25 25% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 40 30% 95%;
+
+    --border: 25 20% 20%;
+    --input: 25 20% 20%;
+    --ring: 38 70% 55%;
+
+    --sidebar-background: 25 25% 10%;
+    --sidebar-foreground: 40 30% 95%;
+    --sidebar-primary: 38 70% 55%;
+    --sidebar-primary-foreground: 25 25% 10%;
+    --sidebar-accent: 25 20% 18%;
+    --sidebar-accent-foreground: 40 30% 95%;
+    --sidebar-border: 25 20% 20%;
+    --sidebar-ring: 38 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-hero {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-medium 
+           bg-primary text-primary-foreground rounded-lg transition-all duration-300
+           hover:shadow-elegant hover:-translate-y-1 hover:bg-textile-brown;
+  }
+
+  .btn-hero-outline {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-medium 
+           border-2 border-primary text-primary bg-transparent rounded-lg transition-all duration-300
+           hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-medium 
+           bg-textile-gold text-accent-foreground rounded-lg transition-all duration-300
+           hover:shadow-medium hover:-translate-y-0.5;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-display font-semibold text-foreground;
+  }
+
+  .section-subtitle {
+    @apply text-lg md:text-xl text-muted-foreground max-w-2xl;
+  }
+
+  .card-textile {
+    @apply bg-card rounded-xl overflow-hidden shadow-soft transition-all duration-300
+           hover:shadow-elegant hover:-translate-y-2;
+  }
+
+  .nav-link {
+    @apply relative text-foreground/80 font-medium transition-colors duration-300
+           hover:text-primary after:absolute after:bottom-0 after:left-0 after:h-0.5 
+           after:w-0 after:bg-textile-gold after:transition-all after:duration-300
+           hover:after:w-full;
+  }
+
+  .nav-link-active {
+    @apply text-primary after:w-full;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-textile-brown via-textile-terracotta to-textile-gold;
+  }
+
+  .animate-on-scroll {
+    @apply opacity-0;
+  }
+
+  .animate-on-scroll.visible {
+    @apply animate-fade-in;
+  }
+}
